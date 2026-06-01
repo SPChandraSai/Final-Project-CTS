@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee New Joiners</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <section id="loginSection" class="panel">
+        <h1>Admin Login</h1>
+        <p class="subtitle">Sign in to manage and view employee details.</p>
+
+        <form id="loginForm" class="login-form">
+            <div class="field">
+                <label for="adminUsername">Username</label>
+                <input id="adminUsername" name="adminUsername" type="text" placeholder="admin" required>
+            </div>
+            <div class="field">
+                <label for="adminPassword">Password</label>
+                <input id="adminPassword" name="adminPassword" type="password" placeholder="admin password" required>
+            </div>
+            <div class="field login-actions">
+                <button type="submit">Login</button>
+            </div>
+        </form>
+
+        <p id="loginStatus" class="status"></p>
+    </section>
+
+    <section id="appSection" class="panel hidden">
+        <div class="header-row">
+            <div>
+                <h1>Newly Joined Employees</h1>
+                <p class="subtitle">Add employees and search by joining date.</p>
+            </div>
+            <button id="logoutButton" type="button">Logout</button>
+        </div>
+
+        <form id="createForm" class="create-grid">
+        <p class="section-title">Add New Employee</p>
+            <div class="field">
+                <label for="employeeCode">Employee Code</label>
+                <input id="employeeCode" name="employeeCode" type="text" required>
+            </div>
+            <div class="field">
+                <label for="firstName">First Name</label>
+                <input id="firstName" name="firstName" type="text" required>
+            </div>
+            <div class="field">
+                <label for="lastName">Last Name</label>
+                <input id="lastName" name="lastName" type="text" required>
+            </div>
+            <div class="field">
+                <label for="dateOfJoining">Date Of Joining</label>
+                <input id="dateOfJoining" name="dateOfJoining" type="date" required>
+            </div>
+            <div class="field">
+                <label for="department">Department</label>
+                <input id="department" name="department" type="text" required>
+            </div>
+            <div class="field">
+                <label for="photo">Passport Photo</label>
+                <input id="photo" name="photo" type="file" accept="image/*" required>
+            </div>
+            <div class="field actions">
+                <button type="submit">Add Employee</button>
+            </div>
+        </form>
+
+        <p id="createStatus" class="status"></p>
+
+        <p class="section-title">Search New Joiners</p>
+        <form id="filterForm" class="filter-row">
+            <label for="joinDate">Joining Date</label>
+            <input id="joinDate" name="joinDate" type="date" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="status" class="status"></p>
+
+        <table id="resultTable" class="hidden">
+            <thead>
+            <tr>
+                <th>Employee Code</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Date Of Joining</th>
+                <th>Department</th>
+                <th>Photo</th>
+            </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+        </table>
+    </section>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
+
